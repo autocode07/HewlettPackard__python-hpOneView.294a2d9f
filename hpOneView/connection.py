@@ -151,14 +151,12 @@ class connection(object):
         return resp, body
 
     def download_to_stream(self, stream_writer, url, body='', method='GET', custom_headers=None):
-        http_headers = self._headers.copy()
-        if custom_headers:
-            http_headers.update(custom_headers)
-
-        chunk_size = 4096
-        conn = None
 
         successful_connected = False
+        conn = None
+
+        chunk_size = 4096
+        http_headers = self._headers.copy()
         while not successful_connected:
             try:
                 conn = self.get_connection()
@@ -184,6 +182,8 @@ class connection(object):
                 continue
 
         return successful_connected
+        if custom_headers:
+            http_headers.update(custom_headers)
 
     def __handle_download_error(self, resp, conn):
         try:
