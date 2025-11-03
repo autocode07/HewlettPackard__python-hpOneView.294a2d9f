@@ -406,11 +406,6 @@ class connection(object):
             # and return it assuming all names are unique (which is a
             # reasonable assumption)
             if 'DUPLICATE' in e.errorCode and 'NAME' in e.errorCode:
-                try:
-                    entity = self.get_entity_byfield(uri, 'name', body['name'])
-                except Exception:
-                    # Didn't find the entity, raise exception
-                    raise e
                 if not entity:
                     raise e
             else:
