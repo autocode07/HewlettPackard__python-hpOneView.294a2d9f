@@ -684,8 +684,6 @@ uri = {
 def get_members(mlist):
     if not mlist:
         return []
-    if not mlist['members']:
-        return []
     return mlist['members']
 
 
